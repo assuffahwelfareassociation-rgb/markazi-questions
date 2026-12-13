@@ -3,27 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>মারকাযী পরীক্ষার প্রশ্নব্যাংক | ইত্তেহাদুল মাদারিস বাংলাদেশ</title>
+  <title>মারকাযী পরীক্ষার প্রশ্নব্যাংক | জামাতে উলা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    :root {
-      --emerald-deep: #065f46;
-      --emerald-mid: #047857;
-      --emerald-light: #ecfdf5;
-      --gold-accent: #d97706;
-    }
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
     body {
       font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif;
-      background-color: #f3f7f5;
-      color: #1e293b;
+      background-color: #f8f6f1;
+      color: #1c2421;
       margin: 0;
       padding: 0;
     }
@@ -34,10 +28,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .paper-shadow {
-      box-shadow: 0 2px 10px rgba(6, 95, 70, 0.08);
+    .hero-pattern {
+      background-color: #0b3b32;
+      background-image:
+        radial-gradient(rgba(212, 163, 69, 0.14) 1px, transparent 1px),
+        linear-gradient(135deg, #092e27 0%, #0f4c42 55%, #135d50 100%);
+      background-size: 18px 18px, 100% 100%;
     }
-    .paper-shadow:active {
+    .card-elevated {
+      box-shadow: 0 4px 14px rgba(11, 59, 50, 0.07);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-elevated:active {
       transform: scale(0.985);
     }
     @keyframes fadeSlideUp {
@@ -51,103 +53,109 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-3.5 py-3.5 flex items-center gap-3">
-      <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-white/95 p-1 shadow flex items-center justify-center">
+  <!-- Hero Header -->
+  <header class="hero-pattern text-white pb-8 pt-4 px-3.5 relative border-b-2 border-amber-500/60">
+    <div class="max-w-5xl mx-auto flex items-center gap-3.5">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-white p-1.5 shadow-lg ring-2 ring-amber-400/70 flex items-center justify-center">
         <img id="appLogo" src="logo.png" alt="ইত্তেহাদুল মাদারিস লোগো" class="w-full h-full object-contain" />
       </div>
       <div class="min-w-0 flex-1">
-        <h1 class="text-lg sm:text-xl font-bold leading-snug">মারকাযী পরীক্ষার প্রশ্নব্যাংক</h1>
-        <p class="text-xs sm:text-sm text-emerald-100/95 leading-snug mt-0.5">
-          ইত্তেহাদুল মাদারিস বাংলাদেশ • জামাতে উলা
+        <span class="inline-block text-[11px] tracking-wide bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2 py-0.5 rounded-full mb-1">
+          জামাতে উলা • ১০ বছরের সংগ্রহ
+        </span>
+        <h1 class="text-lg sm:text-2xl font-bold leading-snug text-white">
+          মারকাযী পরীক্ষার প্রশ্নব্যাংক
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-100/90 leading-snug">
+          আঞ্জুমানে ইত্তেহাদুল মাদারিস বাংলাদেশ
         </p>
       </div>
-      <div class="hidden sm:flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-xs font-medium">
-        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+      <div class="hidden sm:flex items-center gap-1.5 bg-white/15 border border-amber-400/30 px-3 py-1.5 rounded-full text-xs font-medium shrink-0">
+        <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-300"></i>
         <span id="totalBadgeDesktop">৬৬টি প্রশ্নপত্র</span>
-      </div>
-    </div>
-
-    <!-- Search & Filter Bar -->
-    <div class="bg-white/10 backdrop-blur-sm border-t border-white/15">
-      <div class="max-w-5xl mx-auto px-3.5 py-2.5 flex flex-col sm:flex-row gap-2">
-        <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="কিতাব বা সন খুঁজুন (যেমন: ১৪৪৭, জালালাইন, মিশকাত)..."
-            class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm"
-          />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5" aria-label="অনুসন্ধান মুছুন">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <select id="yearFilter" class="flex-1 sm:w-40 py-2 px-3 rounded-xl bg-white/95 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm">
-            <option value="all">সব সন (১৪৩৭–১৪৪৭)</option>
-          </select>
-          <span class="sm:hidden bg-amber-500 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shrink-0" id="totalBadgeMobile">৬৬টি</span>
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- Subject Tabs -->
-  <nav class="bg-white border-b border-emerald-100 sticky top-0 z-20 shadow-sm">
-    <div id="subjectTabs" class="max-w-5xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+  <!-- Floating Search & Year Filter Card -->
+  <section class="max-w-5xl w-full mx-auto px-3.5 -mt-5 relative z-20">
+    <div class="bg-white rounded-2xl shadow-md border border-amber-900/10 p-2.5 sm:p-3 flex flex-col sm:flex-row gap-2">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="কিতাব বা হিজরি সন লিখুন (যেমন: ১৪৪৭, জালালাইন)..."
+          class="w-full pl-9 pr-8 py-2 rounded-xl bg-[#f8f6f1] border border-slate-200 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+        />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5" aria-label="অনুসন্ধান মুছুন">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="yearFilter" class="flex-1 sm:w-44 py-2 px-3 rounded-xl bg-[#f8f6f1] border border-slate-200 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700">
+          <option value="all">সব সন (১৪৩৭–১৪৪৭)</option>
+        </select>
+        <div class="bg-amber-100 text-amber-900 border border-amber-300/70 text-xs font-bold px-3 py-2 rounded-xl shrink-0" id="totalBadgeMobile">
+          ৬৬টি
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Subject Tabs -->
+  <nav class="sticky top-0 z-20 bg-[#f8f6f1]/95 backdrop-blur-md border-b border-amber-900/10 mt-3">
+    <div id="subjectTabs" class="max-w-5xl mx-auto px-3.5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
       <!-- Populated by JS -->
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-4">
-    <!-- Info Banner -->
-    <div class="mb-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-900">
-      <i data-lucide="smartphone" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 py-4">
+    <!-- Quick Guide Strip -->
+    <div class="mb-4 bg-white border-l-4 border-amber-500 rounded-r-xl rounded-l-md p-3 shadow-sm flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+      <i data-lucide="image-down" class="w-4 h-4 text-emerald-800 shrink-0 mt-0.5"></i>
       <p class="leading-relaxed">
-        প্রতিটি প্রশ্নপত্র সরাসরি <strong class="font-semibold">JPG ছবি</strong> হিসেবে আপনার ফোনের গ্যালারিতে ডাউনলোড করতে <strong class="font-semibold text-emerald-800">“JPG ডাউনলোড”</strong> বাটনে ট্যাপ করুন। বড় করে পড়তে ছবির ওপর ট্যাপ করুন।
+        ছবির ওপর ট্যাপ করে জুম করে পড়ুন অথবা <strong class="text-emerald-900">“JPG ডাউনলোড”</strong> চেপে সরাসরি ফোনের গ্যালারিতে সেভ করুন।
       </p>
     </div>
 
-    <!-- Active Subject Summary -->
-    <div class="flex items-center justify-between mb-3 px-1">
-      <h2 id="sectionHeading" class="text-base sm:text-lg font-bold text-slate-800">সকল কিতাবের প্রশ্নপত্র</h2>
-      <span id="resultCount" class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">৬৬টি</span>
+    <!-- Section Header -->
+    <div class="flex items-center justify-between mb-3">
+      <h2 id="sectionHeading" class="text-base sm:text-lg font-bold text-[#0b3b32]">সকল কিতাবের প্রশ্নপত্র</h2>
+      <span id="resultCount" class="text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-100/80 border border-emerald-200 px-3 py-0.5 rounded-full">৬৬টি</span>
     </div>
 
-    <!-- Grid -->
+    <!-- Cards Grid -->
     <div id="cardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
       <!-- Populated by JS -->
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-12 px-4">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+    <div id="emptyState" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-amber-900/10">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
         <i data-lucide="file-search" class="w-7 h-7"></i>
       </div>
-      <h3 class="text-base font-bold text-slate-700 mb-1">কোনো প্রশ্নপত্র পাওয়া যায়নি</h3>
-      <p class="text-sm text-slate-500 mb-4">অনুগ্রহ করে অন্য কিতাব বা হিজরি সন নির্বাচন করুন।</p>
-      <button id="resetFiltersBtn" type="button" class="px-4 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-xl hover:bg-emerald-800 transition">
+      <h3 class="text-base font-bold text-slate-800 mb-1">কোনো প্রশ্নপত্র পাওয়া যায়নি</h3>
+      <p class="text-sm text-slate-500 mb-4">অন্য কিতাব বা হিজরি সন নির্বাচন করে দেখুন।</p>
+      <button id="resetFiltersBtn" type="button" class="px-4 py-2 bg-[#0b3b32] text-white text-sm font-semibold rounded-xl hover:bg-emerald-900 transition">
         সব ফিল্টার রিসেট করুন
       </button>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 text-center text-xs text-slate-500">
-    <p class="font-medium text-slate-700">আঞ্জুমানে ইত্তেহাদুল মাদারিস বাংলাদেশ — মারকাযী প্রশ্ন সংগ্রহ</p>
-    <p class="mt-0.5">সহজ মোবাইল ভিউ ও সরাসরি গ্যালারি ডাউনলোড</p>
+  <footer class="bg-[#0b3b32] text-emerald-100/90 mt-8 py-5 px-4 text-center border-t-2 border-amber-500/60">
+    <p class="text-xs sm:text-sm font-medium text-white">আঞ্জুমানে ইত্তেহাদুল মাদারিস বাংলাদেশ • জামাতে উলা</p>
+    <p class="text-xs text-amber-300 mt-1 font-semibold tracking-wide">Created by M maksud rs Ksa</p>
   </footer>
 
   <!-- Fullscreen Preview & Zoom Modal -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col">
-    <!-- Modal Top Bar -->
-    <div class="flex items-center justify-between px-3 py-2.5 bg-slate-900/90 text-white border-b border-white/10">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col">
+    <div class="flex items-center justify-between px-3 py-2.5 bg-[#0b3b32] text-white border-b border-amber-500/40">
       <div class="min-w-0 pr-2">
         <h3 id="modalTitle" class="text-sm sm:text-base font-bold truncate">কিতাবের নাম</h3>
-        <p id="modalSubtitle" class="text-xs text-emerald-300 truncate">১৪৪৭ হিজরি</p>
+        <p id="modalSubtitle" class="text-xs text-amber-200 truncate">১৪৪৭ হিজরি</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="zoomOutBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="ছোট করুন">
@@ -163,13 +171,11 @@
       </div>
     </div>
 
-    <!-- Modal Image Viewport -->
     <div id="modalViewport" class="flex-1 overflow-auto flex items-start justify-center p-2 sm:p-4 relative">
       <img id="modalImage" src="" alt="প্রশ্নপত্র প্রিভিউ" class="max-w-full h-auto rounded shadow-2xl transition-transform duration-150 origin-top" />
     </div>
 
-    <!-- Modal Bottom Bar -->
-    <div class="bg-slate-900/95 border-t border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
+    <div class="bg-[#0b3b32] border-t border-white/15 px-3 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
         <button id="prevPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-40">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -180,10 +186,39 @@
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
-      <button id="modalDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg">
+      <button id="modalDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg">
         <i data-lucide="download" class="w-4 h-4"></i>
         <span>JPG সেভ করুন</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Messenger / In-App Browser Warning Modal -->
+  <div id="inAppBanner" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-emerald-200 text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+        <i data-lucide="external-link" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800 mb-1.5">Chrome ব্রাউজারে খুলুন</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        মেসেঞ্জার বা ফেসবুকের ভেতরে ছবি ডাউনলোড হয় না। সরাসরি গ্যালারিতে <strong>JPG ডাউনলোড</strong> করতে নিচের বাটনে ট্যাপ করে <strong>Chrome</strong>-এ খুলুন।
+      </p>
+      <div class="flex flex-col gap-2">
+        <a id="openChromeBtn" href="intent://assuffahwelfareassociation-rgb.github.io/markazi-questions/#Intent;scheme=https;package=com.android.chrome;end" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center justify-center gap-2 shadow">
+          <i data-lucide="chrome" class="w-4 h-4"></i>
+          <span>সরাসরি Chrome-এ খুলুন</span>
+        </a>
+        <button id="copySiteLinkBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>লিংক কপি করুন</span>
+        </button>
+        <button id="dismissInAppBtn" type="button" class="mt-1 text-xs text-slate-400 hover:text-slate-600 py-1">
+          আপাতত এখানেই দেখুন
+        </button>
+      </div>
+      <p class="mt-3 text-[11px] text-slate-400 leading-snug">
+        অথবা ডানদিকের উপরের <strong>⋮ / ⋯</strong> মেনু থেকে <strong>Open in Chrome / Browser</strong> চাপুন।
+      </p>
     </div>
   </div>
 
@@ -248,7 +283,6 @@
       return String(str).replace(/[0-9]/g, d => BN_DIGITS[d]);
     }
 
-    // Build flat list of all 66 papers (newest year first within each subject)
     const ALL_PAPERS = [];
     SUBJECTS.forEach(subj => {
       const sortedYears = [...subj.years].sort((a, b) => Number(b) - Number(a));
@@ -267,7 +301,6 @@
       });
     });
 
-    // State
     let activeSubject = 'all';
     let activeYear = 'all';
     let searchQuery = '';
@@ -291,9 +324,9 @@
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      const bg = type === 'success' ? 'bg-emerald-900 border-emerald-500' : 'bg-amber-800 border-amber-400';
+      const bg = type === 'success' ? 'bg-[#0b3b32] border-amber-400' : 'bg-amber-800 border-amber-300';
       toast.className = `animate-toast ${bg} border text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto`;
-      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0 text-emerald-300"></i><span>${message}</span>`;
+      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0 text-amber-300"></i><span>${message}</span>`;
       container.appendChild(toast);
       if (window.lucide) lucide.createIcons({ root: toast });
       setTimeout(() => {
@@ -303,12 +336,11 @@
       }, 3200);
     }
 
-    // Direct JPG download helper (works for both hosted JPGs and base64 data URIs)
     async function downloadJpg(paper, btnEl) {
       if (btnEl) {
         btnEl.disabled = true;
         btnEl.dataset.origHtml = btnEl.innerHTML;
-        btnEl.innerHTML = `<span class="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>ডাউনলোড...</span>`;
+        btnEl.innerHTML = `<span class="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>সেভ হচ্ছে...</span>`;
       }
       try {
         let blob;
@@ -334,10 +366,9 @@
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
 
         saveDownloadedId(paper.id);
-        showToast(`${paper.shortBn} (${paper.yearBn} হি.) JPG সেভ হচ্ছে!`);
+        showToast(`${paper.shortBn} (${paper.yearBn} হি.) গ্যালারিতে সেভ হচ্ছে!`);
         renderGrid();
       } catch (err) {
-        // Fallback: open direct link
         const a = document.createElement('a');
         a.href = paper.src;
         a.download = paper.filename;
@@ -375,8 +406,10 @@
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       const isAll = activeSubject === 'all';
-      allBtn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
-        isAll ? 'bg-emerald-700 text-white shadow-sm' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+      allBtn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition border ${
+        isAll
+          ? 'bg-[#0b3b32] text-amber-200 border-[#0b3b32] shadow-sm'
+          : 'bg-white text-slate-700 border-amber-900/15 hover:border-emerald-700'
       }`;
       allBtn.textContent = `সব কিতাব (${toBnNum(ALL_PAPERS.length)})`;
       allBtn.addEventListener('click', () => {
@@ -390,8 +423,10 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         const active = activeSubject === subj.id;
-        btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
-          active ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+        btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition border ${
+          active
+            ? 'bg-[#0b3b32] text-amber-200 border-[#0b3b32] shadow-sm'
+            : 'bg-white text-slate-700 border-amber-900/15 hover:border-emerald-700'
         }`;
         btn.textContent = `${subj.shortBn} (${toBnNum(subj.years.length)})`;
         btn.addEventListener('click', () => {
@@ -416,9 +451,7 @@
       });
 
       const subjObj = SUBJECTS.find(s => s.id === activeSubject);
-      const heading = document.getElementById('sectionHeading');
-      heading.textContent = subjObj ? subjObj.nameBn : 'সকল কিতাবের প্রশ্নপত্র';
-
+      document.getElementById('sectionHeading').textContent = subjObj ? subjObj.nameBn : 'সকল কিতাবের প্রশ্নপত্র';
       document.getElementById('resultCount').textContent = `${toBnNum(filteredPapers.length)}টি`;
       renderGrid();
     }
@@ -441,31 +474,31 @@
         const isLatest = paper.year === '1447';
 
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-slate-200/80 overflow-hidden paper-shadow flex flex-col transition duration-150';
+        card.className = 'bg-white rounded-2xl border border-amber-900/10 overflow-hidden card-elevated flex flex-col';
 
         card.innerHTML = `
-          <div class="relative bg-slate-100 aspect-[3/4] overflow-hidden cursor-pointer group" data-preview-idx="${idx}">
+          <div class="relative bg-[#efece4] aspect-[3/4] overflow-hidden cursor-pointer group" data-preview-idx="${idx}">
             <img src="${paper.src}" alt="${paper.nameBn} ${paper.yearBn}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-200" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
             <div class="absolute top-2 left-2 flex items-center gap-1">
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-800/90 text-white shadow-sm">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-[#0b3b32]/90 text-amber-200 border border-amber-400/30 shadow-sm">
                 ${paper.yearBn} হি.
               </span>
-              ${isLatest ? '<span class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500 text-white shadow-sm">নতুন</span>' : ''}
+              ${isLatest ? '<span class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm">নতুন</span>' : ''}
             </div>
             ${isDownloaded ? '<span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow" title="ডাউনলোড হয়েছে"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>' : ''}
             <div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[11px] font-medium flex items-center gap-1">
-              <i data-lucide="maximize-2" class="w-3 h-3"></i>
-              <span>দেখুন</span>
+              <i data-lucide="zoom-in" class="w-3 h-3"></i>
+              <span>পড়ুন</span>
             </div>
           </div>
           <div class="p-2.5 flex flex-col flex-1 justify-between gap-2">
             <div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug line-clamp-1">${paper.shortBn}</h3>
+              <h3 class="text-xs sm:text-sm font-bold text-[#0b3b32] leading-snug line-clamp-1">${paper.shortBn}</h3>
               <p class="text-[11px] text-slate-500 truncate">${paper.yearBn} হিজরি (${paper.year}H)</p>
             </div>
-            <button type="button" data-dl-idx="${idx}" class="w-full py-2 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-sm">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <button type="button" data-dl-idx="${idx}" class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#0b3b32] to-teal-800 hover:from-emerald-900 hover:to-teal-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300"></i>
               <span>JPG ডাউনলোড</span>
             </button>
           </div>
@@ -474,7 +507,6 @@
         grid.appendChild(card);
       });
 
-      // Attach listeners
       grid.querySelectorAll('[data-preview-idx]').forEach(el => {
         el.addEventListener('click', () => {
           openModal(Number(el.getAttribute('data-preview-idx')));
@@ -492,7 +524,6 @@
       if (window.lucide) lucide.createIcons({ root: grid });
     }
 
-    // Modal Controls
     function openModal(idx) {
       if (idx < 0 || idx >= filteredPapers.length) return;
       currentModalIndex = idx;
@@ -526,7 +557,6 @@
       document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
     }
 
-    // Event bindings
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
@@ -600,7 +630,64 @@
       }
     });
 
-    // Init
+
+    // Detect Facebook / Messenger In-App Browser
+    (function detectInAppBrowser() {
+      const ua = navigator.userAgent || navigator.vendor || '';
+      const isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua);
+      const banner = document.getElementById('inAppBanner');
+      const chromeBtn = document.getElementById('openChromeBtn');
+      const copyBtn = document.getElementById('copySiteLinkBtn');
+      const dismissBtn = document.getElementById('dismissInAppBtn');
+
+      const siteUrl = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://assuffahwelfareassociation-rgb.github.io/markazi-questions/';
+      const cleanHostPath = siteUrl.replace(/^https?:\/\//, '');
+
+      if (chromeBtn) {
+        chromeBtn.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(siteUrl).then(() => {
+              showToast('লিংক কপি হয়েছে! Chrome-এ পেস্ট করে খুলুন।');
+            }).catch(() => fallbackCopy(siteUrl));
+          } else {
+            fallbackCopy(siteUrl);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        showToast('লিংক কপি হয়েছে! Chrome-এ পেস্ট করে খুলুন।');
+      }
+
+      if (dismissBtn && banner) {
+        dismissBtn.addEventListener('click', () => {
+          banner.classList.add('hidden');
+        });
+      }
+
+      if (isInApp && banner) {
+        banner.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons({ root: banner });
+        if (/Android/i.test(ua)) {
+          setTimeout(() => {
+            window.location.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
+          }, 300);
+        }
+      }
+    })();
+
     populateYearFilter();
     renderSubjectTabs();
     applyFilters();
