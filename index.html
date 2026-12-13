@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>মারকাযী পরীক্ষার প্রশ্নব্যাংক | ইত্তেহাদুল মাদারিস বাংলাদেশ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --emerald-deep: #065f46;
+      --emerald-mid: #047857;
+      --emerald-light: #ecfdf5;
+      --gold-accent: #d97706;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif;
+      background-color: #f3f7f5;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .paper-shadow {
+      box-shadow: 0 2px 10px rgba(6, 95, 70, 0.08);
+    }
+    .paper-shadow:active {
+      transform: scale(0.985);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-3.5 py-3.5 flex items-center gap-3">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-white/95 p-1 shadow flex items-center justify-center">
+        <img id="appLogo" src="logo.png" alt="ইত্তেহাদুল মাদারিস লোগো" class="w-full h-full object-contain" />
+      </div>
+      <div class="min-w-0 flex-1">
+        <h1 class="text-lg sm:text-xl font-bold leading-snug">মারকাযী পরীক্ষার প্রশ্নব্যাংক</h1>
+        <p class="text-xs sm:text-sm text-emerald-100/95 leading-snug mt-0.5">
+          ইত্তেহাদুল মাদারিস বাংলাদেশ • জামাতে উলা
+        </p>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-xs font-medium">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+        <span id="totalBadgeDesktop">৬৬টি প্রশ্নপত্র</span>
+      </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="bg-white/10 backdrop-blur-sm border-t border-white/15">
+      <div class="max-w-5xl mx-auto px-3.5 py-2.5 flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="কিতাব বা সন খুঁজুন (যেমন: ১৪৪৭, জালালাইন, মিশকাত)..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5" aria-label="অনুসন্ধান মুছুন">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="yearFilter" class="flex-1 sm:w-40 py-2 px-3 rounded-xl bg-white/95 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm">
+            <option value="all">সব সন (১৪৩৭–১৪৪৭)</option>
+          </select>
+          <span class="sm:hidden bg-amber-500 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shrink-0" id="totalBadgeMobile">৬৬টি</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subject Tabs -->
+  <nav class="bg-white border-b border-emerald-100 sticky top-0 z-20 shadow-sm">
+    <div id="subjectTabs" class="max-w-5xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-4">
+    <!-- Info Banner -->
+    <div class="mb-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-900">
+      <i data-lucide="smartphone" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+      <p class="leading-relaxed">
+        প্রতিটি প্রশ্নপত্র সরাসরি <strong class="font-semibold">JPG ছবি</strong> হিসেবে আপনার ফোনের গ্যালারিতে ডাউনলোড করতে <strong class="font-semibold text-emerald-800">“JPG ডাউনলোড”</strong> বাটনে ট্যাপ করুন। বড় করে পড়তে ছবির ওপর ট্যাপ করুন।
+      </p>
+    </div>
+
+    <!-- Active Subject Summary -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <h2 id="sectionHeading" class="text-base sm:text-lg font-bold text-slate-800">সকল কিতাবের প্রশ্নপত্র</h2>
+      <span id="resultCount" class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">৬৬টি</span>
+    </div>
+
+    <!-- Grid -->
+    <div id="cardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-12 px-4">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+        <i data-lucide="file-search" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-700 mb-1">কোনো প্রশ্নপত্র পাওয়া যায়নি</h3>
+      <p class="text-sm text-slate-500 mb-4">অনুগ্রহ করে অন্য কিতাব বা হিজরি সন নির্বাচন করুন।</p>
+      <button id="resetFiltersBtn" type="button" class="px-4 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-xl hover:bg-emerald-800 transition">
+        সব ফিল্টার রিসেট করুন
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 text-center text-xs text-slate-500">
+    <p class="font-medium text-slate-700">আঞ্জুমানে ইত্তেহাদুল মাদারিস বাংলাদেশ — মারকাযী প্রশ্ন সংগ্রহ</p>
+    <p class="mt-0.5">সহজ মোবাইল ভিউ ও সরাসরি গ্যালারি ডাউনলোড</p>
+  </footer>
+
+  <!-- Fullscreen Preview & Zoom Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col">
+    <!-- Modal Top Bar -->
+    <div class="flex items-center justify-between px-3 py-2.5 bg-slate-900/90 text-white border-b border-white/10">
+      <div class="min-w-0 pr-2">
+        <h3 id="modalTitle" class="text-sm sm:text-base font-bold truncate">কিতাবের নাম</h3>
+        <p id="modalSubtitle" class="text-xs text-emerald-300 truncate">১৪৪৭ হিজরি</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="zoomOutBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="ছোট করুন">
+          <i data-lucide="zoom-out" class="w-4 h-4"></i>
+        </button>
+        <span id="zoomLevelText" class="text-xs font-mono w-11 text-center">100%</span>
+        <button id="zoomInBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="বড় করুন">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+        </button>
+        <button id="closeModalBtn" type="button" class="ml-1 p-2 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white" title="বন্ধ করুন">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Image Viewport -->
+    <div id="modalViewport" class="flex-1 overflow-auto flex items-start justify-center p-2 sm:p-4 relative">
+      <img id="modalImage" src="" alt="প্রশ্নপত্র প্রিভিউ" class="max-w-full h-auto rounded shadow-2xl transition-transform duration-150 origin-top" />
+    </div>
+
+    <!-- Modal Bottom Bar -->
+    <div class="bg-slate-900/95 border-t border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button id="prevPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-40">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>আগের</span>
+        </button>
+        <button id="nextPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-40">
+          <span>পরের</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <button id="modalDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>JPG সেভ করুন</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    const SUBJECTS = [
+      {
+        id: 'jalalayn_1',
+        nameBn: 'জালালাইন ১ম খণ্ড',
+        nameAr: 'تفسير الجلالين (١)',
+        shortBn: 'জালালাইন ১ম',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'jalalayn_2',
+        nameBn: 'জালালাইন ২য় খণ্ড',
+        nameAr: 'تفسير الجلالين (٢)',
+        shortBn: 'জালালাইন ২য়',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'mishkat_1',
+        nameBn: 'মিশকাতুল মাসাবীহ ১ম খণ্ড',
+        nameAr: 'مشكاة المصابيح (١)',
+        shortBn: 'মিশকাত ১ম',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'mishkat_2',
+        nameBn: 'মিশকাতুল মাসাবীহ ২য় খণ্ড',
+        nameAr: 'مشكاة المصابيح (٢)',
+        shortBn: 'মিশকাত ২য়',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'hidaya_3',
+        nameBn: 'হেদায়া ৩য় খণ্ড',
+        nameAr: 'الهداية (٣)',
+        shortBn: 'হেদায়া ৩য়',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'sharhul_aqaid',
+        nameBn: 'শরহুল আকাইদ',
+        nameAr: 'شرح العقائد النسفية',
+        shortBn: 'শরহে আকাইদ',
+        years: ['1437', '1438', '1439', '1440', '1442', '1443', '1444', '1445', '1446', '1447']
+      },
+      {
+        id: 'muhadarah_fawzul',
+        nameBn: 'মুহাদারা ও ফাওযুল কাবীর',
+        nameAr: 'محاضرة و فوز الكبير',
+        shortBn: 'মুহাদারা ও ফাওযুল',
+        years: ['1437', '1438', '1439', '1445', '1446', '1447']
+      }
+    ];
+
+    const BN_DIGITS = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+    function toBnNum(str) {
+      return String(str).replace(/[0-9]/g, d => BN_DIGITS[d]);
+    }
+
+    // Build flat list of all 66 papers (newest year first within each subject)
+    const ALL_PAPERS = [];
+    SUBJECTS.forEach(subj => {
+      const sortedYears = [...subj.years].sort((a, b) => Number(b) - Number(a));
+      sortedYears.forEach(year => {
+        ALL_PAPERS.push({
+          id: `${subj.id}_${year}`,
+          subjectId: subj.id,
+          nameBn: subj.nameBn,
+          nameAr: subj.nameAr,
+          shortBn: subj.shortBn,
+          year: year,
+          yearBn: toBnNum(year),
+          src: `${subj.id}_${year}.jpg`,
+          filename: `Markazi_${subj.id}_${year}H.jpg`
+        });
+      });
+    });
+
+    // State
+    let activeSubject = 'all';
+    let activeYear = 'all';
+    let searchQuery = '';
+    let filteredPapers = [...ALL_PAPERS];
+    let currentModalIndex = -1;
+    let currentZoom = 1;
+    let downloadedIds = new Set();
+
+    try {
+      const saved = localStorage.getItem('markazi_downloaded_ids');
+      if (saved) downloadedIds = new Set(JSON.parse(saved));
+    } catch (e) {}
+
+    function saveDownloadedId(id) {
+      downloadedIds.add(id);
+      try {
+        localStorage.setItem('markazi_downloaded_ids', JSON.stringify([...downloadedIds]));
+      } catch (e) {}
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-900 border-emerald-500' : 'bg-amber-800 border-amber-400';
+      toast.className = `animate-toast ${bg} border text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto`;
+      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0 text-emerald-300"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons({ root: toast });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // Direct JPG download helper (works for both hosted JPGs and base64 data URIs)
+    async function downloadJpg(paper, btnEl) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.dataset.origHtml = btnEl.innerHTML;
+        btnEl.innerHTML = `<span class="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>ডাউনলোড...</span>`;
+      }
+      try {
+        let blob;
+        if (paper.src.startsWith('data:')) {
+          const parts = paper.src.split(',');
+          const byteString = atob(parts[1]);
+          const ab = new ArrayBuffer(byteString.length);
+          const ia = new Uint8Array(ab);
+          for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+          blob = new Blob([ab], { type: 'image/jpeg' });
+        } else {
+          const resp = await fetch(paper.src);
+          if (!resp.ok) throw new Error('Network error');
+          blob = await resp.blob();
+        }
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = paper.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+        saveDownloadedId(paper.id);
+        showToast(`${paper.shortBn} (${paper.yearBn} হি.) JPG সেভ হচ্ছে!`);
+        renderGrid();
+      } catch (err) {
+        // Fallback: open direct link
+        const a = document.createElement('a');
+        a.href = paper.src;
+        a.download = paper.filename;
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('ছবি সেভ করতে না পারলে ছবির ওপর চেপে ধরে Save করুন।', 'info');
+      } finally {
+        if (btnEl && btnEl.dataset.origHtml) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = btnEl.dataset.origHtml;
+          if (window.lucide) lucide.createIcons({ root: btnEl });
+        }
+      }
+    }
+
+    function populateYearFilter() {
+      const yearSet = new Set();
+      ALL_PAPERS.forEach(p => yearSet.add(p.year));
+      const years = [...yearSet].sort((a, b) => Number(b) - Number(a));
+      const select = document.getElementById('yearFilter');
+      years.forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = `${toBnNum(y)} হিজরি (${y}H)`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabs');
+      container.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      const isAll = activeSubject === 'all';
+      allBtn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
+        isAll ? 'bg-emerald-700 text-white shadow-sm' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+      }`;
+      allBtn.textContent = `সব কিতাব (${toBnNum(ALL_PAPERS.length)})`;
+      allBtn.addEventListener('click', () => {
+        activeSubject = 'all';
+        renderSubjectTabs();
+        applyFilters();
+      });
+      container.appendChild(allBtn);
+
+      SUBJECTS.forEach(subj => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = activeSubject === subj.id;
+        btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
+          active ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+        }`;
+        btn.textContent = `${subj.shortBn} (${toBnNum(subj.years.length)})`;
+        btn.addEventListener('click', () => {
+          activeSubject = subj.id;
+          renderSubjectTabs();
+          applyFilters();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredPapers = ALL_PAPERS.filter(p => {
+        if (activeSubject !== 'all' && p.subjectId !== activeSubject) return false;
+        if (activeYear !== 'all' && p.year !== activeYear) return false;
+        if (q) {
+          const hay = `${p.nameBn} ${p.shortBn} ${p.nameAr} ${p.year} ${p.yearBn}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const subjObj = SUBJECTS.find(s => s.id === activeSubject);
+      const heading = document.getElementById('sectionHeading');
+      heading.textContent = subjObj ? subjObj.nameBn : 'সকল কিতাবের প্রশ্নপত্র';
+
+      document.getElementById('resultCount').textContent = `${toBnNum(filteredPapers.length)}টি`;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      if (filteredPapers.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      filteredPapers.forEach((paper, idx) => {
+        const isDownloaded = downloadedIds.has(paper.id);
+        const isLatest = paper.year === '1447';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200/80 overflow-hidden paper-shadow flex flex-col transition duration-150';
+
+        card.innerHTML = `
+          <div class="relative bg-slate-100 aspect-[3/4] overflow-hidden cursor-pointer group" data-preview-idx="${idx}">
+            <img src="${paper.src}" alt="${paper.nameBn} ${paper.yearBn}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-200" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80"></div>
+            <div class="absolute top-2 left-2 flex items-center gap-1">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-800/90 text-white shadow-sm">
+                ${paper.yearBn} হি.
+              </span>
+              ${isLatest ? '<span class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500 text-white shadow-sm">নতুন</span>' : ''}
+            </div>
+            ${isDownloaded ? '<span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow" title="ডাউনলোড হয়েছে"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>' : ''}
+            <div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[11px] font-medium flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span>দেখুন</span>
+            </div>
+          </div>
+          <div class="p-2.5 flex flex-col flex-1 justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug line-clamp-1">${paper.shortBn}</h3>
+              <p class="text-[11px] text-slate-500 truncate">${paper.yearBn} হিজরি (${paper.year}H)</p>
+            </div>
+            <button type="button" data-dl-idx="${idx}" class="w-full py-2 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>JPG ডাউনলোড</span>
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Attach listeners
+      grid.querySelectorAll('[data-preview-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          openModal(Number(el.getAttribute('data-preview-idx')));
+        });
+      });
+
+      grid.querySelectorAll('[data-dl-idx]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-dl-idx'));
+          downloadJpg(filteredPapers[idx], btn);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons({ root: grid });
+    }
+
+    // Modal Controls
+    function openModal(idx) {
+      if (idx < 0 || idx >= filteredPapers.length) return;
+      currentModalIndex = idx;
+      currentZoom = 1;
+      updateModalContent();
+      document.getElementById('previewModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateModalContent() {
+      const paper = filteredPapers[currentModalIndex];
+      if (!paper) return;
+      document.getElementById('modalTitle').textContent = paper.nameBn;
+      document.getElementById('modalSubtitle').textContent = `${paper.yearBn} হিজরি (${paper.year}H) • ${paper.nameAr}`;
+      const img = document.getElementById('modalImage');
+      img.src = paper.src;
+      applyZoom();
+
+      document.getElementById('prevPaperBtn').disabled = currentModalIndex <= 0;
+      document.getElementById('nextPaperBtn').disabled = currentModalIndex >= filteredPapers.length - 1;
+    }
+
+    function applyZoom() {
+      const img = document.getElementById('modalImage');
+      img.style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    // Event bindings
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      applyFilters();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      applyFilters();
+    });
+
+    document.getElementById('yearFilter').addEventListener('change', (e) => {
+      activeYear = e.target.value;
+      applyFilters();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeSubject = 'all';
+      activeYear = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('yearFilter').value = 'all';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderSubjectTabs();
+      applyFilters();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      currentZoom = Math.min(2.5, currentZoom + 0.25);
+      applyZoom();
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      currentZoom = Math.max(0.75, currentZoom - 0.25);
+      applyZoom();
+    });
+    document.getElementById('prevPaperBtn').addEventListener('click', () => {
+      if (currentModalIndex > 0) {
+        currentModalIndex--;
+        currentZoom = 1;
+        updateModalContent();
+      }
+    });
+    document.getElementById('nextPaperBtn').addEventListener('click', () => {
+      if (currentModalIndex < filteredPapers.length - 1) {
+        currentModalIndex++;
+        currentZoom = 1;
+        updateModalContent();
+      }
+    });
+    document.getElementById('modalDownloadBtn').addEventListener('click', (e) => {
+      const paper = filteredPapers[currentModalIndex];
+      if (paper) downloadJpg(paper, e.currentTarget);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('previewModal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft' && currentModalIndex > 0) {
+        currentModalIndex--;
+        currentZoom = 1;
+        updateModalContent();
+      }
+      if (e.key === 'ArrowRight' && currentModalIndex < filteredPapers.length - 1) {
+        currentModalIndex++;
+        currentZoom = 1;
+        updateModalContent();
+      }
+    });
+
+    // Init
+    populateYearFilter();
+    renderSubjectTabs();
+    applyFilters();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
