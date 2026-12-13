@@ -56,6 +56,17 @@
 </head>
 <body class="min-h-screen flex flex-col pb-12">
 
+  <!-- In-App Browser Banner (Messenger/FB/WhatsApp -> Open in Chrome) -->
+  <div id="inAppBanner" class="hidden bg-amber-500 text-slate-950 px-3 py-2 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 shadow-md z-40">
+    <div class="flex items-center gap-2 min-w-0">
+      <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+      <span class="truncate">সহজে JPG ডাউনলোডের জন্য Chrome-এ খুলুন</span>
+    </div>
+    <button id="openChromeBtn" type="button" class="shrink-0 px-3 py-1 rounded-lg bg-[#0b3b36] text-white text-xs font-bold shadow">
+      Chrome-এ খুলুন
+    </button>
+  </div>
+
   <!-- Centered Top Hero Header -->
   <header class="hero-pattern text-white relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 pt-5 pb-6 flex flex-col items-center text-center">
@@ -72,15 +83,15 @@
         ইত্তেহাদুল মাদারিস বাংলাদেশ • জামাতে উলা
       </p>
 
-      <!-- Centered Quick Stats Pills -->
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs">
-        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-50">
+      <!-- Centered Quick Stats Pills (Always 1 Row) -->
+      <div class="mt-3 flex flex-nowrap items-center justify-center gap-1.5 sm:gap-2 w-full overflow-x-auto no-scrollbar text-[10px] sm:text-xs">
+        <span class="shrink-0 whitespace-nowrap px-2 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-50">
           ৭টি কিতাব
         </span>
-        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-50">
+        <span class="shrink-0 whitespace-nowrap px-2 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-50">
           ১০ বছরের প্রশ্ন (১৪৩৭–১৪৪৭ হি.)
         </span>
-        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200">
+        <span class="shrink-0 whitespace-nowrap px-2 sm:px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200">
           সরাসরি JPG গ্যালারি সেভ
         </span>
       </div>
@@ -167,45 +178,51 @@
   </div>
 
   <!-- Fullscreen Preview & Zoom Modal -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
     <!-- Modal Top Bar -->
-    <div class="flex items-center justify-between px-3 py-2.5 bg-slate-950/90 text-white border-b border-white/10">
+    <div class="flex items-center justify-between px-3.5 py-2.5 bg-[#082d29] text-white border-b border-amber-400/20 shadow">
       <div class="min-w-0 pr-2">
         <h3 id="modalTitle" class="text-sm sm:text-base font-bold truncate">কিতাবের নাম</h3>
         <p id="modalSubtitle" class="text-xs text-amber-300 truncate">১৪৪৭ হিজরি</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="zoomOutBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="ছোট করুন">
-          <i data-lucide="zoom-out" class="w-4 h-4"></i>
-        </button>
-        <span id="zoomLevelText" class="text-xs font-mono w-11 text-center">100%</span>
-        <button id="zoomInBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="বড় করুন">
-          <i data-lucide="zoom-in" class="w-4 h-4"></i>
-        </button>
-        <button id="closeModalBtn" type="button" class="ml-1 p-2 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white" title="বন্ধ করুন">
+        <div class="flex items-center bg-black/25 rounded-xl p-0.5 border border-white/10">
+          <button id="zoomOutBtn" type="button" class="p-1.5 sm:p-2 rounded-lg hover:bg-white/15 text-white" title="ছোট করুন">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <button id="zoomResetBtn" type="button" class="px-1.5 text-xs font-mono text-amber-200 hover:text-white" title="রিসেট">
+            <span id="zoomLevelText">100%</span>
+          </button>
+          <button id="zoomInBtn" type="button" class="p-1.5 sm:p-2 rounded-lg hover:bg-white/15 text-white" title="বড় করুন">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white shadow" title="বন্ধ করুন">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Modal Image Viewport -->
-    <div id="modalViewport" class="flex-1 overflow-auto flex items-start justify-center p-2 sm:p-4 relative">
-      <img id="modalImage" src="" alt="প্রশ্নপত্র প্রিভিউ" class="max-w-full h-auto rounded shadow-2xl transition-transform duration-150 origin-top" />
+    <!-- Modal Image Viewport (Scrollable in all directions without transform clipping) -->
+    <div id="modalViewport" class="flex-1 overflow-auto p-3 sm:p-5 bg-slate-900/90">
+      <div id="modalImageWrap" class="mx-auto w-full max-w-2xl transition-all duration-150">
+        <img id="modalImage" src="" alt="প্রশ্নপত্র প্রিভিউ" class="w-full h-auto block rounded-xl bg-white p-1 shadow-2xl border border-white/20" />
+      </div>
     </div>
 
     <!-- Modal Bottom Bar -->
-    <div class="bg-slate-950/95 border-t border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
+    <div class="bg-[#082d29] border-t border-amber-400/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
-        <button id="prevPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-40">
+        <button id="prevPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-35">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
           <span>আগের</span>
         </button>
-        <button id="nextPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-40">
+        <button id="nextPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1 disabled:opacity-35">
           <span>পরের</span>
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
-      <button id="modalDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg">
+      <button id="modalDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg">
         <i data-lucide="download" class="w-4 h-4"></i>
         <span>JPG সেভ করুন</span>
       </button>
@@ -564,8 +581,14 @@
     }
 
     function applyZoom() {
-      const img = document.getElementById('modalImage');
-      img.style.transform = `scale(${currentZoom})`;
+      const wrap = document.getElementById('modalImageWrap');
+      if (currentZoom <= 1) {
+        wrap.style.width = `${Math.round(currentZoom * 100)}%`;
+        wrap.style.maxWidth = '42rem';
+      } else {
+        wrap.style.maxWidth = 'none';
+        wrap.style.width = `${Math.round(currentZoom * 100)}%`;
+      }
       document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
     }
 
@@ -649,6 +672,31 @@
         updateModalContent();
       }
     });
+
+    document.getElementById('zoomResetBtn').addEventListener('click', () => {
+      currentZoom = 1;
+      applyZoom();
+    });
+
+    // Detect Android/iOS In-App Browser (Messenger, FB, WhatsApp, Instagram)
+    (function setupChromeOpener() {
+      const ua = navigator.userAgent || '';
+      const isInApp = /FBAN|FBAV|Instagram|Messenger|WhatsApp|Line|wv/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const banner = document.getElementById('inAppBanner');
+      const btn = document.getElementById('openChromeBtn');
+      if (isInApp && banner && btn) {
+        banner.classList.remove('hidden');
+        btn.addEventListener('click', () => {
+          if (isAndroid && location.protocol.startsWith('http')) {
+            const urlNoProto = location.href.replace(/^https?:\/\//, '');
+            location.href = `intent://${urlNoProto}#Intent;scheme=https;package=com.android.chrome;end`;
+          } else {
+            showToast('উপরের ⋯ মেনু থেকে "Open in Browser / Chrome" চাপুন।', 'info');
+          }
+        });
+      }
+    })();
 
     populateYearFilter();
     updateSortUI();
