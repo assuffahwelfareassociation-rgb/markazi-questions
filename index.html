@@ -52,26 +52,22 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-3.5 py-3.5 flex items-center gap-3">
-      <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-white/95 p-1 shadow flex items-center justify-center">
+  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-md text-center">
+    <div class="max-w-5xl mx-auto px-3.5 pt-3.5 pb-2.5 flex flex-col items-center justify-center gap-2">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-white/95 p-1 shadow-md flex items-center justify-center">
         <img id="appLogo" src="logo.png" alt="ইত্তেহাদুল মাদারিস লোগো" class="w-full h-full object-contain" />
       </div>
-      <div class="min-w-0 flex-1">
-        <h1 class="text-lg sm:text-xl font-bold leading-snug">মারকাযী পরীক্ষার প্রশ্নব্যাংক</h1>
+      <div class="w-full text-center">
+        <h1 class="text-lg sm:text-2xl font-bold leading-snug">মারকাযী পরীক্ষার প্রশ্নব্যাংক</h1>
         <p class="text-xs sm:text-sm text-emerald-100/95 leading-snug mt-0.5">
           ইত্তেহাদুল মাদারিস বাংলাদেশ • জামাতে উলা
         </p>
       </div>
-      <div class="hidden sm:flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-xs font-medium">
-        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-        <span id="totalBadgeDesktop">৬৬টি প্রশ্নপত্র</span>
-      </div>
     </div>
 
-    <!-- 3 Feature Badges in 1 Single Row -->
+    <!-- 3 Feature Badges Centered in 1 Single Row -->
     <div class="max-w-5xl mx-auto px-3 pb-2.5">
-      <div class="flex items-center justify-between sm:justify-start gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
+      <div class="flex items-center justify-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
         <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] sm:text-xs text-emerald-50 font-medium">
           ৭টি কিতাব
         </span>
@@ -100,10 +96,14 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <select id="yearFilter" class="flex-1 sm:w-40 py-2 px-3 rounded-xl bg-white/95 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm">
+          <select id="yearFilter" class="flex-1 sm:w-40 py-2 px-2.5 rounded-xl bg-white/95 text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm">
             <option value="all">সব সন (১৪৩৭–১৪৪৭)</option>
           </select>
-          <span class="sm:hidden bg-amber-500 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shrink-0" id="totalBadgeMobile">৬৬টি</span>
+          <select id="sortOrder" class="flex-1 sm:w-40 py-2 px-2.5 rounded-xl bg-white/95 text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm">
+            <option value="newest">নতুন → পুরাতন</option>
+            <option value="oldest">পুরাতন → নতুন</option>
+          </select>
+          <span class="bg-amber-500 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shrink-0" id="totalBadgeMobile">৬৬টি</span>
         </div>
       </div>
     </div>
@@ -119,17 +119,16 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-4">
     <!-- Info Banner -->
-    <div class="mb-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-900">
-      <i data-lucide="smartphone" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+    <div class="mb-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3 text-center text-xs sm:text-sm text-emerald-900">
       <p class="leading-relaxed">
         প্রতিটি প্রশ্নপত্র সরাসরি <strong class="font-semibold">JPG ছবি</strong> হিসেবে আপনার ফোনের গ্যালারিতে ডাউনলোড করতে <strong class="font-semibold text-emerald-800">“JPG ডাউনলোড”</strong> বাটনে ট্যাপ করুন। বড় করে পড়তে ছবির ওপর ট্যাপ করুন।
       </p>
     </div>
 
     <!-- Active Subject Summary -->
-    <div class="flex items-center justify-between mb-3 px-1">
+    <div class="flex flex-col items-center justify-center text-center gap-1 mb-3.5 px-1">
       <h2 id="sectionHeading" class="text-base sm:text-lg font-bold text-slate-800">সকল কিতাবের প্রশ্নপত্র</h2>
-      <span id="resultCount" class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">৬৬টি</span>
+      <span id="resultCount" class="text-xs font-medium text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">৬৬টি</span>
     </div>
 
     <!-- Grid -->
@@ -150,10 +149,14 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 text-center text-xs text-slate-500">
-    <p class="font-medium text-slate-700">আঞ্জুমানে ইত্তেহাদুল মাদারিস বাংলাদেশ — মারকাযী প্রশ্ন সংগ্রহ</p>
-    <p class="mt-0.5">সহজ মোবাইল ভিউ ও সরাসরি গ্যালারি ডাউনলোড</p>
+  <!-- Spacer for fixed bottom bar -->
+  <div class="h-14"></div>
+
+  <!-- Non-scrolling Fixed Bottom Credit Bar -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-emerald-950/95 backdrop-blur-sm border-t border-emerald-700/60 py-2 px-3 text-center text-white shadow-lg">
+    <p class="text-[11px] sm:text-xs font-semibold tracking-wide text-emerald-100">
+      Created by <span class="text-amber-300 font-bold">M Maksud Rs KSa</span>
+    </p>
   </footer>
 
   <!-- Fullscreen Preview & Zoom Modal -->
@@ -209,34 +212,7 @@
     </div>
   </div>
 
-  <!-- Messenger / In-App Browser Warning Modal -->
-  <div id="inAppBanner" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-emerald-200 text-center">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
-        <i data-lucide="external-link" class="w-6 h-6"></i>
-      </div>
-      <h3 class="text-base font-bold text-slate-800 mb-1.5">Chrome ব্রাউজারে খুলুন</h3>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-        মেসেঞ্জার বা ফেসবুকের ভেতরে ছবি ডাউনলোড হয় না। সরাসরি গ্যালারিতে <strong>JPG ডাউনলোড</strong> করতে নিচের বাটনে ট্যাপ করে <strong>Chrome</strong>-এ খুলুন।
-      </p>
-      <div class="flex flex-col gap-2">
-        <a id="openChromeBtn" href="intent://assuffahwelfareassociation-rgb.github.io/markazi-questions/#Intent;scheme=https;package=com.android.chrome;end" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center justify-center gap-2 shadow">
-          <i data-lucide="chrome" class="w-4 h-4"></i>
-          <span>সরাসরি Chrome-এ খুলুন</span>
-        </a>
-        <button id="copySiteLinkBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold flex items-center justify-center gap-2">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>লিংক কপি করুন</span>
-        </button>
-        <button id="dismissInAppBtn" type="button" class="mt-1 text-xs text-slate-400 hover:text-slate-600 py-1">
-          আপাতত এখানেই দেখুন
-        </button>
-      </div>
-      <p class="mt-3 text-[11px] text-slate-400 leading-snug">
-        অথবা ডানদিকের উপরের <strong>⋮ / ⋯</strong> মেনু থেকে <strong>Open in Chrome / Browser</strong> চাপুন।
-      </p>
-    </div>
-  </div>
+
 
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
@@ -321,6 +297,7 @@
     // State
     let activeSubject = 'all';
     let activeYear = 'all';
+    let sortOrder = 'newest';
     let searchQuery = '';
     let filteredPapers = [...ALL_PAPERS];
     let currentModalIndex = -1;
@@ -466,6 +443,12 @@
         return true;
       });
 
+      filteredPapers.sort((a, b) => {
+        return sortOrder === 'oldest'
+          ? Number(a.year) - Number(b.year)
+          : Number(b.year) - Number(a.year);
+      });
+
       const subjObj = SUBJECTS.find(s => s.id === activeSubject);
       const heading = document.getElementById('sectionHeading');
       heading.textContent = subjObj ? subjObj.nameBn : 'সকল কিতাবের প্রশ্নপত্র';
@@ -510,7 +493,7 @@
               <span>দেখুন</span>
             </div>
           </div>
-          <div class="p-2.5 flex flex-col flex-1 justify-between gap-2">
+          <div class="p-2.5 flex flex-col flex-1 justify-between gap-2 text-center">
             <div>
               <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug line-clamp-1">${paper.shortBn}</h3>
               <p class="text-[11px] text-slate-500 truncate">${paper.yearBn} হিজরি (${paper.year}H)</p>
@@ -602,9 +585,16 @@
       applyFilters();
     });
 
+    document.getElementById('sortOrder').addEventListener('change', (e) => {
+      sortOrder = e.target.value;
+      applyFilters();
+    });
+
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       activeSubject = 'all';
       activeYear = 'all';
+      sortOrder = 'newest';
+      document.getElementById('sortOrder').value = 'newest';
       searchQuery = '';
       document.getElementById('searchInput').value = '';
       document.getElementById('yearFilter').value = 'all';
@@ -664,58 +654,16 @@
 
     // Init
 
-    // Detect Facebook / Messenger In-App Browser
-    (function detectInAppBrowser() {
+    // Direct redirect to Chrome from In-App Browsers (no extra modal/options)
+    (function redirectToChromeIfInApp() {
       const ua = navigator.userAgent || navigator.vendor || '';
-      const isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua);
-      const banner = document.getElementById('inAppBanner');
-      const chromeBtn = document.getElementById('openChromeBtn');
-      const copyBtn = document.getElementById('copySiteLinkBtn');
-      const dismissBtn = document.getElementById('dismissInAppBtn');
-
-      const siteUrl = window.location.href.startsWith('http')
-        ? window.location.href
-        : 'https://assuffahwelfareassociation-rgb.github.io/markazi-questions/';
-      const cleanHostPath = siteUrl.replace(/^https?:\/\//, '');
-
-      if (chromeBtn) {
-        chromeBtn.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(siteUrl).then(() => {
-              showToast('লিংক কপি হয়েছে! Chrome-এ পেস্ট করে খুলুন।');
-            }).catch(() => fallbackCopy(siteUrl));
-          } else {
-            fallbackCopy(siteUrl);
-          }
-        });
-      }
-
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        ta.remove();
-        showToast('লিংক কপি হয়েছে! Chrome-এ পেস্ট করে খুলুন।');
-      }
-
-      if (dismissBtn && banner) {
-        dismissBtn.addEventListener('click', () => {
-          banner.classList.add('hidden');
-        });
-      }
-
-      if (isInApp && banner) {
-        banner.classList.remove('hidden');
-        if (window.lucide) lucide.createIcons({ root: banner });
-        if (/Android/i.test(ua)) {
-          window.location.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
-        }
+      const isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|WhatsApp|Telegram/i.test(ua);
+      if (!isInApp || !window.location.href.startsWith('http')) return;
+      const cleanHostPath = window.location.href.replace(/^https?:\/\//, '');
+      if (/Android/i.test(ua)) {
+        window.location.replace(`intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`);
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        window.location.replace(`googlechromes://${cleanHostPath}`);
       }
     })();
 
